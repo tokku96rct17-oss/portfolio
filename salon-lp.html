@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON ÉCLAT — 銀座プレミアム美容サロン</title>
+
+  <!-- OGP -->
+  <meta property="og:title" content="MAISON ÉCLAT — 銀座プレミアム美容サロン">
+  <meta property="og:description" content="銀座で出会う、極上の美。完全個室・完全予約制のプレミアム美容サロン。">
+  <meta property="og:image" content="https://your-domain.com/ogp-image.jpg">
+  <meta property="og:url" content="https://your-domain.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+JP:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0a08;
+      --surface: #13100d;
+      --border: rgba(196,164,110,0.15);
+      --text: #f0ebe3;
+      --muted: #8a7e6e;
+      --gold: #c4a46e;
+      --gold-light: #e8d5a8;
+      --gold-dim: rgba(196,164,110,0.08);
+      --rose: #c4846e;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ノイズ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      z-index: 100;
+      transition: background 0.5s, padding 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(12,10,8,0.92);
+      backdrop-filter: blur(20px);
+      padding: 1.2rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-reserve {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 0.6rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .nav-reserve:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 70% at 70% 40%, rgba(196,164,110,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(196,132,110,0.05) 0%, transparent 60%),
+        linear-gradient(170deg, #1a1510 0%, #0c0a08 50%, #080604 100%);
+    }
+
+    /* 装飾的な円 */
+    .hero-circle {
+      position: absolute;
+      top: 50%; right: 8%;
+      transform: translateY(-50%);
+      width: min(45vw, 600px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(196,164,110,0.12);
+      animation: rotate 40s linear infinite;
+    }
+
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      inset: 15%;
+      border-radius: 50%;
+      border: 1px solid rgba(196,164,110,0.08);
+    }
+
+    .hero-circle::after {
+      content: '';
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(196,164,110,0.06) 0%, transparent 70%);
+    }
+
+    @keyframes rotate {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* 縦線の装飾 */
+    .hero-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(196,164,110,0.2), transparent);
+    }
+
+    .hero-line:nth-child(1) { left: 20%; }
+    .hero-line:nth-child(2) { right: 20%; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 4rem 7rem;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 1s ease both 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      animation: fadeUp 1s ease both 0.5s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      line-height: 2.2;
+      color: var(--muted);
+      font-weight: 200;
+      margin-bottom: 3rem;
+      max-width: 42ch;
+      animation: fadeUp 1s ease both 0.7s;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      animation: fadeUp 1s ease both 0.9s;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gold);
+      color: var(--bg);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      font-weight: 400;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(138,126,110,0.3);
+      padding-bottom: 0.2rem;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem; right: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* CONCEPT */
+    .concept {
+      padding: 10rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .concept-visual {
+      position: relative;
+      aspect-ratio: 3/4;
+    }
+
+    .concept-frame {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 40% 40%, rgba(196,164,110,0.1) 0%, transparent 70%),
+        linear-gradient(135deg, #1e1810 0%, #151008 100%);
+      border: 1px solid var(--border);
+    }
+
+    .concept-frame::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem; left: 1.5rem; right: 1.5rem; bottom: 1.5rem;
+      border: 1px solid rgba(196,164,110,0.08);
+    }
+
+    .concept-ornament {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-style: italic;
+      color: rgba(196,164,110,0.06);
+      white-space: nowrap;
+      font-weight: 300;
+    }
+
+    .concept-badge {
+      position: absolute;
+      bottom: -2rem; right: -2rem;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--bg);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .concept-text { padding-top: 2rem; }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .concept-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 2.5rem;
+    }
+
+    .concept-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .concept-body {
+      font-size: 0.88rem;
+      line-height: 2.4;
+      color: var(--muted);
+      font-weight: 200;
+      margin-bottom: 1.5rem;
+    }
+
+    .concept-divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 2.5rem 0;
+    }
+
+    /* MENU */
+    .menu {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8rem 4rem;
+    }
+
+    .menu-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 6rem;
+    }
+
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .menu-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 200;
+      letter-spacing: 0.1em;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-card {
+      background: var(--bg);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .menu-card:hover { background: #111009; }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-card.featured {
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+    }
+
+    .menu-card.featured::before { transform: scaleX(1); }
+
+    .menu-icon {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      color: rgba(196,164,110,0.3);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-name-jp {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .menu-desc {
+      font-size: 0.8rem;
+      line-height: 2;
+      color: var(--muted);
+      font-weight: 200;
+      margin-bottom: 2rem;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--gold-light);
+    }
+
+    .menu-price span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-left: 0.3rem;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .menu-time {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 8rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .features-header {
+      margin-bottom: 5rem;
+    }
+
+    .features-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      margin-top: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .feature-item {
+      background: var(--bg);
+      padding: 3.5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      transition: background 0.3s;
+    }
+
+    .feature-item:hover { background: var(--surface); }
+
+    .feature-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(196,164,110,0.15);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -0.5rem;
+    }
+
+    .feature-content {}
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      line-height: 2.1;
+      color: var(--muted);
+      font-weight: 200;
+    }
+
+    /* VOICE */
+    .voice {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8rem 4rem;
+    }
+
+    .voice-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .voice-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 400;
+      margin-top: 1rem;
+      margin-bottom: 5rem;
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .voice-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .voice-card:hover { border-color: rgba(196,164,110,0.3); }
+
+    .voice-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-style: italic;
+      color: rgba(196,164,110,0.15);
+      line-height: 0.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .voice-text {
+      font-size: 0.85rem;
+      line-height: 2.1;
+      color: var(--muted);
+      font-weight: 200;
+      margin-bottom: 2rem;
+    }
+
+    .voice-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .voice-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    .voice-detail {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* RESERVE */
+    .reserve {
+      padding: 10rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reserve-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(196,164,110,0.05) 0%, transparent 70%);
+    }
+
+    .reserve-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      margin-bottom: 3rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .reserve-ornament::before,
+    .reserve-ornament::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .reserve-ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .reserve-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .reserve-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .reserve-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 3.5rem;
+      font-weight: 200;
+      position: relative;
+    }
+
+    .reserve-form {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .form-note {
+      background: rgba(196,164,110,0.06);
+      border: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      text-align: left;
+      line-height: 1.9;
+    }
+
+    .form-embed {
+      width: 100%;
+      min-height: 580px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .reserve-tel {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      position: relative;
+    }
+
+    .reserve-tel strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      display: block;
+      margin-top: 0.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* INFO */
+    .info {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6rem 4rem;
+    }
+
+    .info-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+
+    .info-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-list { list-style: none; }
+
+    .info-list li {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .info-list dt {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      min-width: 80px;
+      font-weight: 300;
+      padding-top: 0.1rem;
+    }
+
+    .info-list dd {
+      color: var(--muted);
+      font-weight: 200;
+      line-height: 1.8;
+    }
+
+    .map-placeholder {
+      aspect-ratio: 1;
+      background:
+        radial-gradient(ellipse at 40% 40%, rgba(196,164,110,0.06) 0%, transparent 60%),
+        linear-gradient(135deg, #13100d 0%, #0c0a08 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(196,164,110,0.2);
+      letter-spacing: 0.2em;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      color: var(--gold-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1.5rem 2rem; }
+      nav.scrolled { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 2rem 5rem; }
+      .hero-circle { display: none; }
+      .concept { grid-template-columns: 1fr; padding: 6rem 2rem; gap: 4rem; }
+      .concept-visual { aspect-ratio: 4/3; }
+      .menu { padding: 6rem 2rem; }
+      .menu-grid { grid-template-columns: 1fr; gap: 1px; }
+      .features { padding: 6rem 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .voice { padding: 6rem 2rem; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .reserve { padding: 6rem 2rem; }
+      .info { padding: 5rem 2rem; }
+      .info-inner { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 2rem; flex-direction: column; gap: 1.5rem; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#">MAISON ÉCLAT</a>
+    <ul class="nav-links">
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#features">ABOUT</a></li>
+      <li><a href="#voice">VOICE</a></li>
+      <li><a href="#info">ACCESS</a></li>
+    </ul>
+    <a href="#reserve" class="nav-reserve">予約する</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-circle"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">GINZA PREMIUM BEAUTY SALON</p>
+      <h1 class="hero-title">
+        極上の時間を、<br>
+        <em>あなただけに。</em>
+      </h1>
+      <p class="hero-desc">完全個室・完全予約制。銀座の一角で静かに輝くプレミアム美容サロン。熟練のスタイリストが、あなたの美しさを最大限に引き出します。</p>
+      <div class="hero-ctas">
+        <a href="#reserve" class="btn-primary">無料カウンセリングを予約 →</a>
+        <a href="#menu" class="btn-secondary">メニューを見る</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="concept">
+    <div class="concept-visual reveal">
+      <div class="concept-frame">
+        <p class="concept-ornament">Éclat</p>
+      </div>
+      <div class="concept-badge">
+        <span>SINCE</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;">2015</span>
+        <span>GINZA</span>
+      </div>
+    </div>
+    <div class="concept-text reveal">
+      <p class="section-label">CONCEPT</p>
+      <h2 class="concept-title">
+        美しさとは、<br>
+        <em>内側から</em><br>
+        滲み出るもの。
+      </h2>
+      <p class="concept-body">MAISON ÉCLATは、フランス語で「輝き」を意味します。私たちは、表面的な美しさだけでなく、お客様の内側にある輝きを引き出すことを使命としています。</p>
+      <div class="concept-divider"></div>
+      <p class="concept-body">経験豊富なスタイリストが、一人ひとりの骨格・肌質・ライフスタイルを丁寧に分析。あなただけのオーダーメイドトリートメントをご提供します。</p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-inner">
+      <div class="menu-header reveal">
+        <p class="section-label" style="justify-content:center;">MENU</p>
+        <h2 class="menu-title">厳選メニュー</h2>
+        <p class="menu-sub">すべてのメニューに無料カウンセリングが含まれます</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <p class="menu-icon">I</p>
+          <h3 class="menu-name">Hair Treatment</h3>
+          <p class="menu-name-jp">ヘアトリートメント</p>
+          <p class="menu-desc">最高級のオーガニック成分を使用した、髪の芯から補修するプレミアムトリートメント。潤い・ツヤ・まとまりを同時に叶えます。</p>
+          <p class="menu-price">¥18,000<span>税込〜</span></p>
+          <p class="menu-time">所要時間：約90分</p>
+        </div>
+        <div class="menu-card featured reveal">
+          <p class="menu-icon">II</p>
+          <h3 class="menu-name">Total Beauty</h3>
+          <p class="menu-name-jp">トータルビューティーコース</p>
+          <p class="menu-desc">ヘア・スキン・ネイルをトータルでケアするフラッグシップコース。特別な日の前に、全身を最高の状態へ整えます。</p>
+          <p class="menu-price">¥45,000<span>税込〜</span></p>
+          <p class="menu-time">所要時間：約3時間</p>
+        </div>
+        <div class="menu-card reveal">
+          <p class="menu-icon">III</p>
+          <h3 class="menu-name">Skin Care</h3>
+          <p class="menu-name-jp">フェイシャルケア</p>
+          <p class="menu-desc">肌本来の美しさを引き出すメディカルグレードのフェイシャルトリートメント。エイジングケアから透明感UPまで対応。</p>
+          <p class="menu-price">¥28,000<span>税込〜</span></p>
+          <p class="menu-time">所要時間：約120分</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="features-header reveal">
+      <p class="section-label">WHY CHOOSE US</p>
+      <h2 class="features-title">選ばれる理由</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <p class="feature-num">01</p>
+        <div class="feature-content">
+          <h3 class="feature-title">完全個室・完全予約制</h3>
+          <p class="feature-desc">他のお客様を気にせず、贅沢な時間をお過ごしいただけます。プライバシーを大切にした空間設計で、心からリラックスできる環境をご提供します。</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <p class="feature-num">02</p>
+        <div class="feature-content">
+          <h3 class="feature-title">経験15年以上のスタイリスト</h3>
+          <p class="feature-desc">国内外での研修を積んだ、経験豊富なスタイリストのみが施術を担当。最新のトレンドと確かな技術で、理想の仕上がりを実現します。</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <p class="feature-num">03</p>
+        <div class="feature-content">
+          <h3 class="feature-title">オーダーメイドカウンセリング</h3>
+          <p class="feature-desc">初回は必ず60分のカウンセリングを実施。骨格・肌質・生活習慣を丁寧に分析し、あなただけの最適なプランをご提案します。</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <p class="feature-num">04</p>
+        <div class="feature-content">
+          <h3 class="feature-title">最高級オーガニック製品使用</h3>
+          <p class="feature-desc">厳選されたオーガニック・天然成分のみを使用。肌・髪への負担を最小限に抑えながら、最大限の効果を引き出します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="voice" id="voice">
+    <div class="voice-inner">
+      <div class="reveal">
+        <p class="section-label">CLIENT VOICE</p>
+        <h2 class="voice-title">お客様の声</h2>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card reveal">
+          <p class="voice-quote">"</p>
+          <p class="voice-text">完全個室なので、施術中もリラックスして過ごせました。カウンセリングが丁寧で、自分でも気づいていなかった髪の悩みを解決していただきました。</p>
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-author">Y. TANAKA</p>
+          <p class="voice-detail">トータルビューティーコース利用</p>
+        </div>
+        <div class="voice-card reveal">
+          <p class="voice-quote">"</p>
+          <p class="voice-text">結婚式前に利用しました。当日は周りから「肌が輝いている」とたくさん褒めてもらえました。一生の思い出になる仕上がりで本当に感謝しています。</p>
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-author">M. SATO</p>
+          <p class="voice-detail">フェイシャルケア利用</p>
+        </div>
+        <div class="voice-card reveal">
+          <p class="voice-quote">"</p>
+          <p class="voice-text">都内のサロンをいくつか試してきましたが、ここが一番です。スタイリストさんの知識と技術の高さが別格。毎月通っています。</p>
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-author">K. YAMAMOTO</p>
+          <p class="voice-detail">ヘアトリートメント利用</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="reserve" id="reserve">
+    <div class="reserve-bg"></div>
+    <p class="reserve-ornament reveal">RESERVATION</p>
+    <h2 class="reserve-title reveal">
+      あなたの輝きを、<br>
+      <em>今日から始めましょう。</em>
+    </h2>
+    <p class="reserve-desc reveal">初回カウンセリングは無料です。まずはお気軽にご予約ください。</p>
+
+    <div class="reserve-form reveal">
+      <div class="form-note">
+        ※ 下記はGoogleフォームの埋め込みエリアです。<br>
+        実際の納品時は、クライアント様のGoogleフォームURLに差し替えてください。<br>
+        src="https://docs.google.com/forms/d/e/【フォームID】/viewform?embedded=true"
+      </div>
+      <iframe
+        class="form-embed"
+        src="about:blank"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="予約フォーム">
+        読み込んでいます…
+      </iframe>
+    </div>
+
+    <div class="reserve-tel reveal">
+      お電話でのご予約
+      <strong>03-XXXX-XXXX</strong>
+      受付時間：10:00〜20:00（火曜定休）
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="info" id="info">
+    <div class="info-inner">
+      <div class="reveal">
+        <p class="section-label">ACCESS</p>
+        <h2 class="info-title">サロン情報</h2>
+        <dl class="info-list">
+          <div style="display:flex;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">店名</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">MAISON ÉCLAT（メゾン エクラ）</dd>
+          </div>
+          <div style="display:flex;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">住所</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">東京都中央区銀座〇丁目〇番〇号<br>〇〇ビル 5F</dd>
+          </div>
+          <div style="display:flex;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">アクセス</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">銀座駅 A番出口より徒歩3分</dd>
+          </div>
+          <div style="display:flex;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">営業時間</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">10:00〜20:00（最終受付 18:00）</dd>
+          </div>
+          <div style="display:flex;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">定休日</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">火曜日・年末年始</dd>
+          </div>
+          <div style="display:flex;gap:2rem;padding:1rem 0;">
+            <dt class="info-list" style="font-size:0.65rem;letter-spacing:0.15em;color:var(--gold);min-width:80px;font-weight:300;">電話</dt>
+            <dd style="color:var(--muted);font-weight:200;line-height:1.8;font-size:0.82rem;">03-XXXX-XXXX</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="reveal">
+        <div class="map-placeholder">MAP</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">MAISON ÉCLAT</p>
+    <ul class="footer-links">
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="#">特定商取引法</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 MAISON ÉCLAT. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script>
+    // ナビスクロール
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // スクロールリビール
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

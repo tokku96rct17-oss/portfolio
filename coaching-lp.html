@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — ビジネスコーチング</title>
+
+  <!-- OGP -->
+  <meta property="og:title" content="STRIDE — あなたの次のステージへ">
+  <meta property="og:description" content="売上・集客・マインドセット。ビジネスの課題をコーチングで解決。無料体験セッション受付中。">
+  <meta property="og:image" content="https://your-domain.com/ogp-image.jpg">
+  <meta property="og:url" content="https://your-domain.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --white: #ffffff;
+      --ink: #1a1814;
+      --mid: #4a4540;
+      --muted: #9a9188;
+      --border: #e8e2d8;
+      --accent: #2d5a3d;
+      --accent-light: #e8f0ea;
+      --accent-mid: rgba(45,90,61,0.08);
+      --warm: #c4763a;
+      --warm-light: #fdf3ea;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      z-index: 100;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(248,246,242,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.65rem 1.6rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 100px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #234830;
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 5rem;
+      gap: 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-left {}
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both 0.2s;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease both 0.3s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-title .underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .underline::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--warm);
+      border-radius: 2px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      max-width: 44ch;
+      animation: fadeUp 0.7s ease both 0.4s;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.7s ease both 0.5s;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-main:hover {
+      background: #234830;
+      transform: translateY(-2px);
+    }
+
+    .btn-sub {
+      font-size: 0.82rem;
+      color: var(--mid);
+      text-decoration: none;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .btn-sub:hover { color: var(--accent); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      animation: fadeUp 0.7s ease both 0.6s;
+    }
+
+    .stat {}
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .stat-num span {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      font-weight: 400;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* ヒーロー右側ビジュアル */
+    .hero-right {
+      position: relative;
+      animation: fadeUp 0.7s ease both 0.4s;
+    }
+
+    .hero-card-main {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 20px 60px rgba(26,24,20,0.08), 0 4px 16px rgba(26,24,20,0.04);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .hero-card-quote em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-card-person {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-card-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent-mid));
+      border: 2px solid var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .hero-card-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-card-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .hero-card-result {
+      position: absolute;
+      top: -2rem; right: -2rem;
+      background: var(--warm);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(196,118,58,0.3);
+    }
+
+    .hero-card-result-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .hero-card-result-label {
+      font-size: 0.65rem;
+      margin-top: 0.2rem;
+      opacity: 0.85;
+    }
+
+    .hero-card-bottom {
+      position: absolute;
+      bottom: -2rem; left: -2rem;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(26,24,20,0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-card-bottom-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .hero-card-bottom-text {
+      font-size: 0.72rem;
+      color: var(--mid);
+    }
+
+    .hero-card-bottom-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* LOGOS */
+    .logos {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 4rem;
+      background: var(--white);
+    }
+
+    .logos-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .logos-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logos-list {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .logo-item {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: var(--border);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+
+    /* PROBLEMS */
+    .problems {
+      padding: 8rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .problems-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .problem-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .problem-card:hover {
+      box-shadow: 0 8px 30px rgba(26,24,20,0.08);
+      transform: translateY(-3px);
+    }
+
+    .problem-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--warm-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .problem-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.7rem;
+    }
+
+    .problem-desc {
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* SOLUTION */
+    .solution {
+      background: var(--accent);
+      padding: 8rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .solution-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .solution-left {}
+
+    .solution-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .solution-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .solution-title em { font-style: italic; color: rgba(255,255,255,0.7); }
+
+    .solution-desc {
+      font-size: 0.9rem;
+      line-height: 2;
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .solution-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--accent);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .solution-btn:hover { transform: translateY(-2px); }
+
+    .solution-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .solution-step {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: background 0.3s;
+      margin-bottom: 1rem;
+    }
+
+    .solution-step:hover { background: rgba(255,255,255,0.1); }
+
+    .step-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.08);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content {}
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .step-desc {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* PLANS */
+    .plans {
+      padding: 8rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .plans-header {
+      margin-bottom: 4rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .plan-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .plan-card:hover {
+      box-shadow: 0 12px 40px rgba(26,24,20,0.1);
+      transform: translateY(-4px);
+    }
+
+    .plan-card.featured {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--warm);
+      color: var(--white);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 1rem;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .plan-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .plan-card.featured .plan-name { color: rgba(255,255,255,0.5); }
+
+    .plan-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .plan-price-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .plan-card.featured .plan-price-note { color: rgba(255,255,255,0.4); }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      font-size: 0.82rem;
+      line-height: 2;
+      color: var(--mid);
+      padding-left: 1.5rem;
+      position: relative;
+      font-weight: 300;
+    }
+
+    .plan-card.featured .plan-features li { color: rgba(255,255,255,0.65); }
+
+    .plan-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .plan-card.featured .plan-features li::before { color: rgba(255,255,255,0.5); }
+
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      transition: all 0.3s;
+    }
+
+    .plan-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .plan-card.featured .plan-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .plan-card.featured .plan-btn:hover { background: #234830; }
+
+    /* VOICE */
+    .voice {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 8rem 4rem;
+    }
+
+    .voice-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .voice-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s;
+    }
+
+    .voice-card:hover { transform: translateY(-3px); }
+
+    .voice-stars {
+      color: var(--warm);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .voice-text {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .voice-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .voice-author {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .voice-detail {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* COACH */
+    .coach {
+      padding: 8rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .coach-visual {
+      position: relative;
+    }
+
+    .coach-img {
+      aspect-ratio: 3/4;
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 40% 30%, rgba(45,90,61,0.15) 0%, transparent 60%),
+        linear-gradient(135deg, #e8f0ea 0%, #d4e4d8 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem;
+      font-style: italic;
+      color: rgba(45,90,61,0.15);
+    }
+
+    .coach-cert {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(26,24,20,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .cert-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cert-text {
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .cert-text strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .coach-content {}
+
+    .coach-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .coach-title em { font-style: italic; color: var(--accent); }
+
+    .coach-desc {
+      font-size: 0.88rem;
+      line-height: 2;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .coach-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .coach-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 8rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(45,90,61,0.05) 0%, transparent 70%);
+    }
+
+    .cta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .cta-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .cta-title em { font-style: italic; color: var(--accent); }
+
+    .cta-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      position: relative;
+    }
+
+    .cta-form {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .form-note {
+      background: var(--accent-light);
+      border: 1px solid rgba(45,90,61,0.15);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-align: left;
+      line-height: 1.9;
+    }
+
+    .form-embed {
+      width: 100%;
+      min-height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-logo span { color: var(--accent-light); }
+
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .footer-nav-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-nav-list a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-nav-list a:hover { color: var(--white); }
+
+    .footer-bottom {
+      background: #111009;
+      padding: 1.2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+      .hero-right { display: none; }
+      .logos { padding: 1.5rem; }
+      .problems { padding: 5rem 1.5rem; }
+      .problems-grid { grid-template-columns: 1fr; }
+      .solution { padding: 5rem 1.5rem; }
+      .solution-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .plans { padding: 5rem 1.5rem; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .voice { padding: 5rem 1.5rem; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .coach { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .cta { padding: 5rem 1.5rem; }
+      footer { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#">STRIDE<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#problems">お悩み</a></li>
+      <li><a href="#plans">プラン</a></li>
+      <li><a href="#coach">コーチ紹介</a></li>
+      <li><a href="#cta">お申し込み</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">無料体験セッション</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">ビジネスコーチング</p>
+      <h1 class="hero-title">
+        売上が上がらない。<br>
+        その壁を、<br>
+        <em>一緒に</em><span class="underline">越えよう</span>。
+      </h1>
+      <p class="hero-desc">個人事業主・フリーランス・中小企業経営者のための、実践型ビジネスコーチング。目標設定から行動計画まで、二人三脚でサポートします。</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-main">無料体験セッションを申し込む →</a>
+        <a href="#plans" class="btn-sub">プランを見る ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <p class="stat-num">300<span>+</span></p>
+          <p class="stat-label">累計支援数</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <p class="stat-num">92<span>%</span></p>
+          <p class="stat-label">目標達成率</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <p class="stat-num">2.4<span>x</span></p>
+          <p class="stat-label">平均売上倍率</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-main">
+        <p class="hero-card-label">CLIENT VOICE</p>
+        <p class="hero-card-quote">
+          コーチングを受けてから、<br>
+          <em>売上が3ヶ月で2倍</em>になりました。
+        </p>
+        <div class="hero-card-person">
+          <div class="hero-card-avatar">M</div>
+          <div>
+            <p class="hero-card-name">Mさん（34歳）</p>
+            <p class="hero-card-role">フリーランスデザイナー</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-result">
+        <p class="hero-card-result-num">+200%</p>
+        <p class="hero-card-result-label">売上アップ</p>
+      </div>
+      <div class="hero-card-bottom">
+        <div class="hero-card-bottom-icon">📅</div>
+        <div class="hero-card-bottom-text">
+          <strong>無料体験セッション</strong>
+          今すぐ申し込める
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <div class="logos">
+    <div class="logos-inner">
+      <p class="logos-label">受講者の職種</p>
+      <div class="logos-list">
+        <p class="logo-item">フリーランス</p>
+        <p class="logo-item">個人事業主</p>
+        <p class="logo-item">副業起業家</p>
+        <p class="logo-item">中小企業経営者</p>
+        <p class="logo-item">コーチ・コンサルタント</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <section class="problems" id="problems">
+    <div class="problems-header reveal">
+      <p class="section-tag">こんなお悩みありませんか？</p>
+      <h2 class="section-title">売上の壁に<br><em>ぶつかっていませんか</em>？</h2>
+    </div>
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">📉</div>
+        <h3 class="problem-title">売上が伸び悩んでいる</h3>
+        <p class="problem-desc">頑張っているのに売上が上がらない。何が問題なのか自分では分からない。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🎯</div>
+        <h3 class="problem-title">目標が定まらない</h3>
+        <p class="problem-desc">やりたいことはあるけど、具体的な目標や行動計画が立てられない。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">😰</div>
+        <h3 class="problem-title">一人で抱え込んでしまう</h3>
+        <p class="problem-desc">相談できる人がいない。孤独感の中で判断ミスが増えている気がする。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">⏰</div>
+        <h3 class="problem-title">時間管理ができない</h3>
+        <p class="problem-desc">忙しいのに成果が出ない。優先順位のつけ方が分からない。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">💭</div>
+        <h3 class="problem-title">自信が持てない</h3>
+        <p class="problem-desc">実力はあるのに、自己評価が低くて適正価格で売れていない。</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon">🔄</div>
+        <h3 class="problem-title">同じ失敗を繰り返す</h3>
+        <p class="problem-desc">問題は分かっているのに、なぜか同じパターンにはまってしまう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution">
+    <div class="solution-inner">
+      <div class="reveal">
+        <p class="solution-tag">SOLUTION</p>
+        <h2 class="solution-title">
+          STRIDEのコーチングで<br>
+          <em>確実に前進する</em>
+        </h2>
+        <p class="solution-desc">単なる「話を聞く」コーチングではありません。現状分析→目標設定→行動計画→実行サポートまで、結果にコミットします。</p>
+        <a href="#cta" class="solution-btn">無料体験セッションを申し込む →</a>
+      </div>
+      <div class="reveal">
+        <div class="solution-steps">
+          <div class="solution-step">
+            <p class="step-num">01</p>
+            <div class="step-content">
+              <p class="step-title">現状分析・課題の明確化</p>
+              <p class="step-desc">売上・集客・マインドの現状を徹底的に分析。本当の課題を明確にします。</p>
+            </div>
+          </div>
+          <div class="solution-step">
+            <p class="step-num">02</p>
+            <div class="step-content">
+              <p class="step-title">目標設定・戦略立案</p>
+              <p class="step-desc">3ヶ月・6ヶ月・1年の具体的な目標と、達成のための戦略を一緒に作ります。</p>
+            </div>
+          </div>
+          <div class="solution-step">
+            <p class="step-num">03</p>
+            <div class="step-content">
+              <p class="step-title">週次セッション・実行サポート</p>
+              <p class="step-desc">週1回のセッションで進捗確認。行き詰まったときはすぐに軌道修正します。</p>
+            </div>
+          </div>
+          <div class="solution-step">
+            <p class="step-num">04</p>
+            <div class="step-content">
+              <p class="step-title">成果の振り返り・次のステージへ</p>
+              <p class="step-desc">目標達成を確認し、次のステージに向けた新たな目標を設定します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="plans" id="plans">
+    <div class="plans-header reveal">
+      <p class="section-tag">PRICING</p>
+      <h2 class="section-title">あなたに合った<br><em>プランを選んで</em></h2>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <p class="plan-name">LIGHT</p>
+        <p class="plan-price">¥30,000</p>
+        <p class="plan-price-note">/ 月額・税込</p>
+        <ul class="plan-features">
+          <li>月2回のセッション（各60分）</li>
+          <li>チャットサポート</li>
+          <li>目標設定シート提供</li>
+          <li>月次レポート</li>
+        </ul>
+        <a href="#cta" class="plan-btn">このプランで申し込む</a>
+      </div>
+      <div class="plan-card featured reveal">
+        <p class="plan-badge">人気No.1</p>
+        <p class="plan-name">STANDARD</p>
+        <p class="plan-price">¥55,000</p>
+        <p class="plan-price-note">/ 月額・税込</p>
+        <ul class="plan-features">
+          <li>月4回のセッション（各60分）</li>
+          <li>無制限チャットサポート</li>
+          <li>オリジナル戦略プラン作成</li>
+          <li>週次レポート</li>
+          <li>緊急時の相談対応</li>
+        </ul>
+        <a href="#cta" class="plan-btn">このプランで申し込む</a>
+      </div>
+      <div class="plan-card reveal">
+        <p class="plan-name">PREMIUM</p>
+        <p class="plan-price">応相談</p>
+        <p class="plan-price-note">/ 法人・集中プログラム</p>
+        <ul class="plan-features">
+          <li>週2回のセッション</li>
+          <li>チーム全体へのコーチング</li>
+          <li>経営戦略の立案サポート</li>
+          <li>専用Slackチャンネル</li>
+        </ul>
+        <a href="#cta" class="plan-btn">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="voice">
+    <div class="voice-inner">
+      <div class="reveal">
+        <p class="section-tag">CLIENT VOICE</p>
+        <h2 class="section-title">受講者の<em>声</em></h2>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card reveal">
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-result">✓ 月収が3ヶ月で2倍に</p>
+          <p class="voice-text">自分では気づいていなかった「値下げ癖」を指摘してもらい、適正価格で受注できるようになりました。</p>
+          <p class="voice-author">Mさん（34歳）</p>
+          <p class="voice-detail">フリーランスデザイナー / STANDARDプラン</p>
+        </div>
+        <div class="voice-card reveal">
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-result">✓ 集客が安定した</p>
+          <p class="voice-text">SNS集客の戦略を一緒に考えてもらい、半年後には問い合わせが月10件以上来るようになりました。</p>
+          <p class="voice-author">Kさん（29歳）</p>
+          <p class="voice-detail">個人コーチ / STANDARDプラン</p>
+        </div>
+        <div class="voice-card reveal">
+          <p class="voice-stars">★★★★★</p>
+          <p class="voice-result">✓ 年商1,000万円達成</p>
+          <p class="voice-text">「何となく稼げている」状態から、仕組みで稼げるビジネスに変えることができました。本当に感謝しています。</p>
+          <p class="voice-author">Tさん（41歳）</p>
+          <p class="voice-detail">コンサルタント / PREMIUMプラン</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH -->
+  <section class="coach" id="coach">
+    <div class="coach-visual reveal">
+      <div class="coach-img">Coach</div>
+      <div class="coach-cert">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-text">
+          <strong>認定コーチ資格保有</strong>
+          ICF認定 / 支援実績300名以上
+        </div>
+      </div>
+    </div>
+    <div class="coach-content reveal">
+      <p class="section-tag">COACH</p>
+      <h2 class="coach-title">
+        あなたの<em>伴走者</em>として、<br>
+        全力でサポートします。
+      </h2>
+      <p class="coach-desc">はじめまして。STRIDEコーチの〇〇です。元上場企業のマーケティング責任者として10年間勤務後、独立。自身の起業経験をもとに、個人事業主・フリーランスの方々のビジネス成長を支援しています。</p>
+      <p class="coach-desc">「理論だけのコーチング」ではなく、実際のビジネス現場で使える実践的なアドバイスが強みです。累計300名以上の方の目標達成をサポートしてきました。</p>
+      <div class="coach-tags">
+        <span class="coach-tag">ICF認定コーチ</span>
+        <span class="coach-tag">元上場企業マーケター</span>
+        <span class="coach-tag">起業経験あり</span>
+        <span class="coach-tag">支援実績300名+</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="cta-bg"></div>
+    <p class="cta-tag reveal">まずは無料体験セッションから</p>
+    <h2 class="cta-title reveal">
+      あなたの<em>次のステージ</em>へ、<br>
+      今日から踏み出しましょう。
+    </h2>
+    <p class="cta-desc reveal">無料体験セッション（60分）では、現状のヒアリングと課題の整理を行います。<br>セールスは一切ありません。まずはお気軽にご参加ください。</p>
+    <div class="cta-form reveal">
+      <div class="form-note">
+        ※ 下記はGoogleフォームの埋め込みエリアです。<br>
+        実際の納品時は、クライアント様のGoogleフォームURLに差し替えてください。<br>
+        src="https://docs.google.com/forms/d/e/【フォームID】/viewform?embedded=true"
+      </div>
+      <iframe
+        class="form-embed"
+        src="about:blank"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="申し込みフォーム">
+        読み込んでいます…
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <p class="footer-logo">STRIDE<span>.</span></p>
+      <p class="footer-tagline">あなたのビジネスの<br>次のステージへ。</p>
+    </div>
+    <div>
+      <p class="footer-nav-title">MENU</p>
+      <ul class="footer-nav-list">
+        <li><a href="#problems">こんなお悩みに</a></li>
+        <li><a href="#plans">プラン・料金</a></li>
+        <li><a href="#coach">コーチ紹介</a></li>
+        <li><a href="#cta">無料体験セッション</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-nav-title">LEGAL</p>
+      <ul class="footer-nav-list">
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">特定商取引法に基づく表記</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 STRIDE COACHING. ALL RIGHTS RESERVED.</p>
+  </div>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
